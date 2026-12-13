@@ -36,6 +36,8 @@ The line for your file must end in `OK`. If it doesn't, delete the file and down
 
 ## Connect to a server
 
+New to Hopline? Open **Guide** at the bottom of the sidebar. It walks you from your first server to a database on your laptop, step by step, and covers what to do when something goes wrong.
+
 1. On the **Hosts** page, click **Add host**.
 2. Enter the hostname or IP address, the port, and your username. Choose how to log in: SSH key, password or SSH agent.
 3. Click **Save & connect**.
@@ -107,6 +109,7 @@ Your settings in `~/.config/hopline` stay until you delete them.
 | --- | --- |
 | 0.1 | SSH hosts, connect, host key checks and terminal tabs |
 | 0.2 | Jump hosts, tunnels to databases and other services, terminal zoom and full-window view, a new look |
+| 0.2.1 | An in-app guide, a "reach your first database" checklist on the Hosts page, and a new app icon |
 | Next | Remote and SOCKS tunnels, and a tray icon that keeps tunnels running with the window closed |
 | Later | Automatic updates, signed packages and host groups |
 
