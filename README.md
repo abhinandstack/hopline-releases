@@ -2,10 +2,12 @@
 
 Hopline is a desktop SSH client for Linux. Save your servers, click connect, and get a terminal tab.
 
-- Imports your hosts from `~/.ssh/config` on first launch.
+- Imports your hosts from `~/.ssh/config` on first launch, including `ProxyJump` chains.
 - Logs in with an SSH key, a password or ssh-agent. Remembered passwords go to the system keyring, never to a plain file.
+- Reaches servers through one or more jump servers, with a host key check and login at every step.
+- Opens tunnels to databases and other services that only a server can reach, and reconnects them when the network drops.
 - Checks host keys on first connect, and blocks a changed, revoked or other-type key with no way to click past it.
-- Keeps each connection in its own terminal tab.
+- Keeps each connection in its own terminal tab, with zoom and a full-window view.
 - Sends no telemetry. Hopline opens only the SSH connections you ask for.
 
 This repository holds Hopline's releases. Download the latest version from the [Releases page](https://github.com/abhinandstack/hopline-releases/releases/latest).
@@ -34,20 +36,52 @@ The line for your file must end in `OK`. If it doesn't, delete the file and down
 
 ## Connect to a server
 
-1. Click **add host**.
-2. Enter the hostname or IP address, the port, and your username. Choose how to log in: ssh key, password or ssh-agent.
-3. Click **save & connect**.
-4. The first time you connect to a server, Hopline shows its host key fingerprint. Compare it with the one your server admin gave you, then click **trust & connect**.
+1. On the **Hosts** page, click **Add host**.
+2. Enter the hostname or IP address, the port, and your username. Choose how to log in: SSH key, password or SSH agent.
+3. Click **Save & connect**.
+4. The first time you connect to a server, Hopline shows its host key fingerprint. Compare it with the one your server admin gave you, then click **Trust & connect**.
 
-A terminal tab opens. End the session with **disconnect** in the host list, or by typing `exit` in the terminal.
+A terminal tab opens on the **Terminals** page. End the session with **Disconnect** in the host's menu, or by typing `exit` in the terminal.
 
-If Hopline later shows a red "host key changed" card, stop and check with whoever runs the server. A changed key can mean the server was rebuilt, or that someone is intercepting the connection. Only choose **forget saved key** once you know the server was rebuilt.
+If Hopline later shows a red "host key changed" card, stop and check with whoever runs the server. A changed key can mean the server was rebuilt, or that someone is intercepting the connection. Only choose **Forget saved key** once you know the server was rebuilt.
+
+### Go through jump servers
+
+Some servers can only be reached from another server, often called a bastion. Add the bastion as a host first. Then, in the other host's form, add it under **Jump hosts**. Add more than one to go through several servers in order. The form shows the whole route, such as `you → bastion → app-1 → db-server`, and the matching `ssh -J` command.
+
+Hopline checks the host key and logs in at every server on the route. A trust card or password prompt names the server it is about.
+
+### Reach a database through a server
+
+When a database only accepts connections from a server, a tunnel carries your database client's connection through that server.
+
+1. Add the server as a host, with its jump hosts if it needs them.
+2. On the **Tunnels** page, click **Add tunnel**.
+3. Choose the server under **Through server**. Enter the database address as that server sees it, such as `10.0.3.7` and port `5432`, under **Destination host** and **Destination port**.
+4. Keep the suggested **Local port**, such as `15432`, or pick your own. Click **Save & start**.
+5. Point your database client at `127.0.0.1` and the local port, for example `psql -h 127.0.0.1 -p 15432`.
+
+A tunnel listens on your own computer only, so nobody else on your network can use it. If the connection drops, the tunnel reconnects by itself. Tick **Start automatically when Hopline opens** for tunnels you use every day.
+
+### Terminal zoom and full-window view
+
+| Action | Keys |
+| --- | --- |
+| Zoom in | Ctrl+= |
+| Zoom out | Ctrl+- |
+| Reset zoom | Ctrl+0 |
+| Full-window terminal, on and off | F11, or the **Maximize** button |
+| New host | Ctrl+Shift+T |
+| Close the current tab | Ctrl+Shift+W |
+
+Hopline remembers your zoom level. Escape always goes to the terminal, so programs like vim keep working in the full-window view.
 
 ## Where Hopline keeps its files
 
 | Path | Holds |
 | --- | --- |
 | `~/.config/hopline/hosts.toml` | Saved hosts |
+| `~/.config/hopline/tunnels.toml` | Saved tunnels |
 | `~/.config/hopline/known_hosts` | Host keys you trusted in Hopline |
 | `~/.config/hopline/state.toml` | Whether the welcome screen was done |
 | `~/.local/state/hopline/hopline.log` | The app log, with no secrets or terminal output |
@@ -72,8 +106,8 @@ Your settings in `~/.config/hopline` stay until you delete them.
 | Release | Adds |
 | --- | --- |
 | 0.1 | SSH hosts, connect, host key checks and terminal tabs |
-| Next | Jump hosts: reach a server through one or more other servers |
-| After that | Port forwarding: local, remote and SOCKS tunnels that reconnect on their own |
+| 0.2 | Jump hosts, tunnels to databases and other services, terminal zoom and full-window view, a new look |
+| Next | Remote and SOCKS tunnels, and a tray icon that keeps tunnels running with the window closed |
 | Later | Automatic updates, signed packages and host groups |
 
 ## Report a problem
