@@ -109,7 +109,7 @@ Your settings in `~/.config/hopline` stay until you delete them.
 | --- | --- |
 | 0.1 | SSH hosts, connect, host key checks and terminal tabs |
 | 0.2 | Jump hosts, tunnels to databases and other services, terminal zoom and full-window view, a new look |
-| 0.2.1 | An in-app guide, a "reach your first database" checklist on the Hosts page, and a new app icon |
+| 0.2.1 | Several terminals on one host, an in-app guide, an animated "reach your first database" checklist, a launch screen, and a new app icon |
 | Next | Remote and SOCKS tunnels, and a tray icon that keeps tunnels running with the window closed |
 | Later | Automatic updates, signed packages and host groups |
 
