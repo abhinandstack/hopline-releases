@@ -8,6 +8,7 @@ Hopline is a desktop SSH client for Linux. Save your servers, click connect, and
 - Opens tunnels to databases and other services that only a server can reach, and reconnects them when the network drops.
 - Checks host keys on first connect, and blocks a changed, revoked or other-type key with no way to click past it.
 - Keeps each connection in its own terminal tab, with zoom and a full-window view.
+- Logs in to a saved host, or starts a saved tunnel, from any terminal: `hopline.connect server1`, `hopline.tunnel start oracle-db`.
 - Sends no telemetry. Hopline opens only the SSH connections you ask for.
 
 This repository holds Hopline's releases. Download the latest version from the [Releases page](https://github.com/abhinandstack/hopline-releases/releases/latest).
@@ -22,7 +23,7 @@ Hopline needs a 64-bit Intel or AMD (x86_64) machine. Download the file for your
 | Fedora and other RPM systems | `Hopline-<version>-1.x86_64.rpm` | `sudo dnf install ./Hopline-<version>-1.x86_64.rpm` |
 | Any other Linux | `Hopline_<version>_amd64.AppImage` | `chmod +x Hopline_<version>_amd64.AppImage`, then run it |
 
-After installing the .deb or .rpm, open Hopline from your app menu, or run `hopline-app` in a terminal.
+After installing the .deb or .rpm, open Hopline from your app menu, or run `hopline` in a terminal.
 
 ### Check your download
 
@@ -78,6 +79,25 @@ A tunnel listens on your own computer only, so nobody else on your network can u
 
 Hopline remembers your zoom level. Escape always goes to the terminal, so programs like vim keep working in the full-window view.
 
+## From any terminal
+
+You can use the hosts and tunnels you saved in Hopline from any terminal, without opening the app. Add the host or tunnel in Hopline first. The commands only know what Hopline has saved.
+
+| Command | Does |
+| --- | --- |
+| `hopline.host connect server1` | Logs in to `server1` in this terminal |
+| `hopline.connect server1` | The same, shorter |
+| `hopline.host disconnect server1` | Ends `server1`'s sessions in other terminals |
+| `hopline.tunnel start oracle-db` | Starts the `oracle-db` tunnel in the background |
+| `hopline.tunnel stop oracle-db` | Stops it |
+| `hopline.host list`, `hopline.tunnel list` | Shows what is saved, and what runs from a terminal |
+
+Use the names you gave in Hopline. Case does not matter, and `oracle db` finds `oracle-db`, with or without quotes. A connection goes through the same jump servers and checks the same host keys as the app. The first time, the terminal asks you to trust each server's key and for any password, and can save the password in your keyring. End a terminal session with `exit` or `hopline.host disconnect`.
+
+A tunnel started from a terminal keeps running after you close the terminal, until `hopline.tunnel stop` or a restart. A tunnel runs in one place at a time: stop it in the app before you start it from a terminal, and the other way round.
+
+The .deb and .rpm add these commands. With the AppImage, put the command after the file name, such as `./Hopline_0.3.0_amd64.AppImage host connect server1`. `hopline help` lists every command.
+
 ## Where Hopline keeps its files
 
 | Path | Holds |
@@ -87,6 +107,7 @@ Hopline remembers your zoom level. Escape always goes to the terminal, so progra
 | `~/.config/hopline/known_hosts` | Host keys you trusted in Hopline |
 | `~/.config/hopline/state.toml` | Whether the welcome screen was done |
 | `~/.local/state/hopline/hopline.log` | The app log, with no secrets or terminal output |
+| `~/.local/state/hopline/run/` | Which sessions and tunnels run from a terminal, and each tunnel's log |
 | System keyring, entries named `hopline` | Remembered passwords and key passphrases |
 
 Hopline reads `~/.ssh/config` and `~/.ssh/known_hosts` but never writes to them.
@@ -110,6 +131,7 @@ Your settings in `~/.config/hopline` stay until you delete them.
 | 0.1 | SSH hosts, connect, host key checks and terminal tabs |
 | 0.2 | Jump hosts, tunnels to databases and other services, terminal zoom and full-window view, a new look |
 | 0.2.1 | Several terminals on one host, an in-app guide, an animated "reach your first database" checklist, a launch screen, and a new app icon |
+| 0.3.0 | `hopline.host connect`, `hopline.tunnel start` and the other terminal commands, and an icon on every host and tunnel |
 | Next | Remote and SOCKS tunnels, and a tray icon that keeps tunnels running with the window closed |
 | Later | Automatic updates, signed packages and host groups |
 
