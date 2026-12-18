@@ -83,6 +83,8 @@ When a file is already there, Hopline asks whether to replace it or skip it. A c
 
 | Action | Keys |
 | --- | --- |
+| Copy the selection | Ctrl+Shift+C |
+| Paste | Ctrl+Shift+V |
 | Zoom in | Ctrl+= |
 | Zoom out | Ctrl+- |
 | Reset zoom | Ctrl+0 |
@@ -90,7 +92,7 @@ When a file is already there, Hopline asks whether to replace it or skip it. A c
 | New host | Ctrl+Shift+T |
 | Close the current tab | Ctrl+Shift+W |
 
-Hopline remembers your zoom level. Escape always goes to the terminal, so programs like vim keep working in the full-window view.
+Copy and paste take Shift, so plain Ctrl+C still interrupts the running program. Hopline remembers your zoom level. Escape always goes to the terminal, so programs like vim keep working in the full-window view.
 
 ## From any terminal
 
