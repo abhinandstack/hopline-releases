@@ -79,12 +79,19 @@ Click a folder path to see the folders you recently copied files from or to, on 
 
 When a file is already there, Hopline asks whether to replace it or skip it. A copy keeps its temporary name until it is complete, so an interrupted copy never leaves half a file in place of a good one. Copies keep going when you switch pages, and stop when you close Hopline.
 
+### Watch logs across servers
+
+When several terminals are open, click **Log mode** in the terminal bar to tile them all at once, one pane per server, for watching logs from different servers side by side. Click a pane to type in it, or its **Open full** button to go back to a single terminal.
+
+Press **Ctrl+Shift+F** in any terminal to search its whole scrollback. Step through matches with the arrows or Enter, and match case or read the search as a regular expression.
+
 ### Terminal zoom and full-window view
 
 | Action | Keys |
 | --- | --- |
 | Copy the selection | Ctrl+Shift+C |
 | Paste | Ctrl+Shift+V |
+| Find in the scrollback | Ctrl+Shift+F |
 | Zoom in | Ctrl+= |
 | Zoom out | Ctrl+- |
 | Reset zoom | Ctrl+0 |
