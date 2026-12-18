@@ -8,6 +8,7 @@ Hopline is a desktop SSH client for Linux. Save your servers, click connect, and
 - Opens tunnels to databases and other services that only a server can reach, and reconnects them when the network drops.
 - Checks host keys on first connect, and blocks a changed, revoked or other-type key with no way to click past it.
 - Keeps each connection in its own terminal tab, with zoom and a full-window view.
+- Copies files to and from your servers without scp: beside the terminal, between any two servers, or to several servers at once.
 - Logs in to a saved host, or starts a saved tunnel, from any terminal: `hopline.connect server1`, `hopline.tunnel start oracle-db`.
 - Sends no telemetry. Hopline opens only the SSH connections you ask for.
 
@@ -66,6 +67,18 @@ When a database only accepts connections from a server, a tunnel carries your da
 
 A tunnel listens on your own computer only, so nobody else on your network can use it. If the connection drops, the tunnel reconnects by itself. Tick **Start automatically when Hopline opens** for tunnels you use every day.
 
+### Copy files without scp
+
+Hopline copies files over the same connection a terminal uses, through the same jump servers and host key checks. A missing folder is made on the way.
+
+- **Beside a terminal:** click **Files** above the terminal to see that host's files. Pick files and click **Download**, click **Upload**, or drop files from your desktop onto the list.
+- **On the Files page:** each side shows this computer or any saved host. Pick files on one side and click **Copy** toward the other. Between two servers, the files pass through Hopline on your computer, so the servers never need to reach each other.
+- **To several servers at once:** on the **Hosts** page, tick the hosts and click **Send files…**. Each server gets the same files in the same folder, two at a time, with its own progress bar and **Retry** if it fails.
+
+Click a folder path to see the folders you recently copied files from or to, on your computer and on that server. Only finished copies add to that list, so browsing doesn't fill it.
+
+When a file is already there, Hopline asks whether to replace it or skip it. A copy keeps its temporary name until it is complete, so an interrupted copy never leaves half a file in place of a good one. Copies keep going when you switch pages, and stop when you close Hopline.
+
 ### Terminal zoom and full-window view
 
 | Action | Keys |
@@ -96,7 +109,7 @@ Use the names you gave in Hopline. Case does not matter, and `oracle db` finds `
 
 A tunnel started from a terminal keeps running after you close the terminal, until `hopline.tunnel stop` or a restart. A tunnel runs in one place at a time: stop it in the app before you start it from a terminal, and the other way round.
 
-The .deb and .rpm add these commands. With the AppImage, put the command after the file name, such as `./Hopline_0.3.0_amd64.AppImage host connect server1`. `hopline help` lists every command.
+The .deb and .rpm add these commands. With the AppImage, put the command after the file name, such as `./Hopline_0.4.0_amd64.AppImage host connect server1`. `hopline help` lists every command.
 
 ## Where Hopline keeps its files
 
@@ -107,6 +120,7 @@ The .deb and .rpm add these commands. With the AppImage, put the command after t
 | `~/.config/hopline/known_hosts` | Host keys you trusted in Hopline |
 | `~/.config/hopline/state.toml` | Whether the welcome screen was done |
 | `~/.local/state/hopline/hopline.log` | The app log, with no secrets or terminal output |
+| `~/.local/state/hopline/recent-folders.toml` | The folders you recently copied files from or to |
 | `~/.local/state/hopline/run/` | Which sessions and tunnels run from a terminal, and each tunnel's log |
 | System keyring, entries named `hopline` | Remembered passwords and key passphrases |
 
@@ -132,6 +146,7 @@ Your settings in `~/.config/hopline` stay until you delete them.
 | 0.2 | Jump hosts, tunnels to databases and other services, terminal zoom and full-window view, a new look |
 | 0.2.1 | Several terminals on one host, an in-app guide, an animated "reach your first database" checklist, a launch screen, and a new app icon |
 | 0.3.0 | `hopline.host connect`, `hopline.tunnel start` and the other terminal commands, and an icon on every host and tunnel |
+| 0.4.0 | Copy files without scp: a Files panel beside the terminal, a two-sided Files page with server-to-server copies, sending to several servers at once, and recent folders |
 | Next | Remote and SOCKS tunnels, and a tray icon that keeps tunnels running with the window closed |
 | Later | Automatic updates, signed packages and host groups |
 
