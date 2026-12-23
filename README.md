@@ -2,13 +2,14 @@
 
 Hopline is a desktop SSH client for Linux. Save your servers, click connect, and get a terminal tab.
 
-- Imports your hosts from `~/.ssh/config` on first launch, including `ProxyJump` chains.
+- Imports your hosts from `~/.ssh/config` on first launch, including `ProxyJump` chains, and finds the ones you add there later with **Find new hosts**.
 - Logs in with an SSH key, a password or ssh-agent. Remembered passwords go to the system keyring, never to a plain file.
 - Reaches servers through one or more jump servers, with a host key check and login at every step.
 - Opens tunnels to databases and other services that only a server can reach, and reconnects them when the network drops.
 - Checks host keys on first connect, and blocks a changed, revoked or other-type key with no way to click past it.
-- Keeps each connection in its own terminal tab, with zoom and a full-window view.
-- Copies files to and from your servers without scp: beside the terminal, between any two servers, or to several servers at once.
+- Keeps each connection in its own terminal tab, with zoom and a full-window view. Opens a shell on your own computer too, and lets each terminal have its own colour theme.
+- Copies files to and from your servers without scp: beside the terminal, between any two servers on the Files page, or to several servers at once. Deletes files and folders too, always after asking.
+- Streams a server's log file to this computer as the server writes it, one file per day, and deletes the days you no longer need.
 - Logs in to a saved host, or starts a saved tunnel, from any terminal: `hopline.connect server1`, `hopline.tunnel start oracle-db`.
 - Sends no telemetry. Hopline opens only the SSH connections you ask for.
 
@@ -45,9 +46,13 @@ New to Hopline? Open **Guide** at the bottom of the sidebar. It walks you from y
 3. Click **Save & connect**.
 4. The first time you connect to a server, Hopline shows its host key fingerprint. Compare it with the one your server admin gave you, then click **Trust & connect**.
 
-A terminal tab opens on the **Terminals** page. Drag a tab along the bar to reorder it. End the session with **Disconnect** in the host's menu, or by typing `exit` in the terminal.
+A terminal tab opens on the **Terminals** page. Drag a tab along the bar to reorder it. End the session with **Disconnect** in the host's menu, or by typing `exit` in the terminal. **Disconnect** ends everything on that host at once: its terminals, its connection on the Files page, and the streams and tunnels that read through it.
 
 If Hopline later shows a red "host key changed" card, stop and check with whoever runs the server. A changed key can mean the server was rebuilt, or that someone is intercepting the connection. Only choose **Forget saved key** once you know the server was rebuilt.
+
+### Hosts you added to ~/.ssh/config later
+
+Hopline reads `~/.ssh/config` on first launch. To pick up hosts you added there since, click **Find new hosts** on the **Hosts** page. Hopline reads the file again and lists only the hosts it does not have yet: a host already saved under the same name, or at the same address and port, is left out. Tick the ones you want and click **Add**. Nothing is added until you do, and your file is never changed. Afterwards the button shows how many new hosts are still left to add.
 
 ### Go through jump servers
 
@@ -73,11 +78,25 @@ Hopline copies files over the same connection a terminal uses, through the same 
 
 - **Beside a terminal:** click **Files** above the terminal to see that host's files. Pick files and click **Download**, click **Upload**, or drop files from your desktop onto the list.
 - **On the Files page:** each side shows this computer or any saved host. Pick files on one side and click **Copy** toward the other. Between two servers, the files pass through Hopline on your computer, so the servers never need to reach each other.
-- **To several servers at once:** on the **Hosts** page, tick the hosts and click **Send files…**. Each server gets the same files in the same folder, two at a time, with its own progress bar and **Retry** if it fails.
+- **To several servers at once:** on the **Files** page, click **Send to several servers…**, then pick the servers and the files. Each server gets the same files in the same folder, two at a time, with its own progress bar and **Retry** if it fails.
+- **Delete:** right-click a file or folder and choose **Delete…**, or tick rows and press the **Delete** key. Right-clicking a ticked row deletes every ticked row; right-clicking any other row deletes just that one. Hopline lists what will go and where, and deletes nothing until you click **Delete**. A folder goes with everything in it. Deleting a link removes only the link. While a delete runs you can click **Hide**; it carries on.
 
 Click a folder path to see the folders you recently copied files from or to, on your computer and on that server. Only finished copies add to that list, so browsing doesn't fill it.
 
 When a file is already there, Hopline asks whether to replace it or skip it. A copy keeps its temporary name until it is complete, so an interrupted copy never leaves half a file in place of a good one. Copies keep going when you switch pages, and stop when you close Hopline.
+
+### Follow a server's log on this computer
+
+A stream copies each new line of a log file on a server, such as an application's log on a UAT server, into a file on your computer.
+
+1. On the **Streams** page, click **Add stream**.
+2. Pick the server and give the log file's path, such as `/var/log/myapp/app.log`, or click **Browse…**. Only text log files can be streamed.
+3. The copy goes to `~/hopline-logs/<server>/` with the log's own name, unless you choose another folder or name.
+4. Choose how long to keep the logs: 3 days unless you change it, or until a date. Click **Start streaming**.
+
+Click a stream to open its lines in a window over the page, where they arrive as the server writes them, with each level coloured. Search them as you would in Grafana: type words or a regular expression, pick the levels to show (Error, Warn, Info, Debug), and choose today's copy or every day the stream keeps. **Maximize** gives the lines the whole window, and **Theme** gives each stream its own colours. **Follow in a terminal** opens a terminal on this computer, named after the stream, that shows the copy as it grows (`tail -F`). Press Ctrl+C to stop following and keep the terminal as a shell in the copy's folder, to run `grep` or any other command on it. Its **Back to the lines** button takes you back to the window. **Open file** opens the copy in your usual app.
+
+Today's lines go to the file you named. When a day is over, its file takes the date in its name, such as `app.2026-12-23.log`, and the days past keeping are deleted. A stream copies while Hopline is open. When Hopline opens again, or the network comes back, it copies what the server wrote meanwhile. When the server rotates the log, the stream follows the new file. The copies are readable only by you, and nothing is installed or changed on the server.
 
 ### Terminal zoom and full-window view
 
@@ -93,6 +112,14 @@ When a file is already there, Hopline asks whether to replace it or skip it. A c
 | Close the current tab | Ctrl+Shift+W |
 
 Copy and paste take Shift, so plain Ctrl+C still interrupts the running program. Hopline remembers your zoom level. Escape always goes to the terminal, so programs like vim keep working in the full-window view.
+
+### A terminal on your own computer
+
+Pick **This computer** in the **New terminal** menu, or click **Open on this computer** when no terminal is open. Hopline starts your usual shell (`$SHELL`) in your home folder, in a tab like any other: zoom, copy and paste and the shortcuts all work the same. There is no host to save and nothing to log in to. When the shell exits, **Start again** opens a fresh one in the same tab.
+
+### Terminal theme
+
+Every terminal opens in Hopline's own colours, the ones it has always had. To give one terminal a different look, click **Theme** above it and pick from the list, or search it. Only that terminal changes, so a production server can look different from your laptop. Catppuccin, Dracula, Nord, Solarized, Tokyo Night and others are there, light ones too. A theme lasts as long as its tab; a new terminal opens in Hopline's colours again.
 
 ## From any terminal
 
@@ -111,7 +138,7 @@ Use the names you gave in Hopline. Case does not matter, and `oracle db` finds `
 
 A tunnel started from a terminal keeps running after you close the terminal, until `hopline.tunnel stop` or a restart. A tunnel runs in one place at a time: stop it in the app before you start it from a terminal, and the other way round.
 
-The .deb and .rpm add these commands. With the AppImage, put the command after the file name, such as `./Hopline_0.4.0_amd64.AppImage host connect server1`. `hopline help` lists every command.
+The .deb and .rpm add these commands. With the AppImage, put the command after the file name, such as `./Hopline_0.4.1_amd64.AppImage host connect server1`. `hopline help` lists every command.
 
 ## Where Hopline keeps its files
 
@@ -119,10 +146,13 @@ The .deb and .rpm add these commands. With the AppImage, put the command after t
 | --- | --- |
 | `~/.config/hopline/hosts.toml` | Saved hosts |
 | `~/.config/hopline/tunnels.toml` | Saved tunnels |
+| `~/.config/hopline/streams.toml` | Saved log streams |
 | `~/.config/hopline/known_hosts` | Host keys you trusted in Hopline |
 | `~/.config/hopline/state.toml` | Whether the welcome screen was done |
 | `~/.local/state/hopline/hopline.log` | The app log, with no secrets or terminal output |
 | `~/.local/state/hopline/recent-folders.toml` | The folders you recently copied files from or to |
+| `~/.local/state/hopline/streams/` | How far each stream has read the server's log |
+| `~/hopline-logs/` | The copied logs, unless a stream names another folder |
 | `~/.local/state/hopline/run/` | Which sessions and tunnels run from a terminal, and each tunnel's log |
 | System keyring, entries named `hopline` | Remembered passwords and key passphrases |
 
@@ -149,7 +179,7 @@ Your settings in `~/.config/hopline` stay until you delete them.
 | 0.2.1 | Several terminals on one host, an in-app guide, an animated "reach your first database" checklist, a launch screen, and a new app icon |
 | 0.3.0 | `hopline.host connect`, `hopline.tunnel start` and the other terminal commands, and an icon on every host and tunnel |
 | 0.4.0 | Copy files without scp: a Files panel beside the terminal, a two-sided Files page with server-to-server copies, sending to several servers at once, and recent folders |
-| 0.4.1 (development build) | A terminal on your own computer, terminal themes, delete files from the Files views, **Find new hosts** for hosts added to `~/.ssh/config` later, and servers imported without a key file ask for the password when ssh-agent cannot log in |
+| 0.4.1 | A terminal on your own computer, terminal themes, delete files from the Files views, **Find new hosts** for hosts added to `~/.ssh/config` later, log streams that copy a server's log to this computer, and servers imported without a key file ask for the password when ssh-agent cannot log in |
 | Next | Remote and SOCKS tunnels, and a tray icon that keeps tunnels running with the window closed |
 | Later | Automatic updates, signed packages and host groups |
 
