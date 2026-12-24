@@ -3,6 +3,7 @@
 Hopline is a desktop SSH client for Linux. Save your servers, click connect, and get a terminal tab.
 
 - Imports your hosts from `~/.ssh/config` on first launch, including `ProxyJump` chains, and finds the ones you add there later with **Find new hosts**.
+- Shares hosts with your team as a collection file: **Export collection** saves a host and its jump servers, without passwords, and **Import hosts** adds them on another computer.
 - Logs in with an SSH key, a password or ssh-agent. Remembered passwords go to the system keyring, never to a plain file.
 - Reaches servers through one or more jump servers, with a host key check and login at every step.
 - Opens tunnels to databases and other services that only a server can reach, and reconnects them when the network drops.
@@ -53,6 +54,18 @@ If Hopline later shows a red "host key changed" card, stop and check with whoeve
 ### Hosts you added to ~/.ssh/config later
 
 Hopline reads `~/.ssh/config` on first launch. To pick up hosts you added there since, click **Find new hosts** on the **Hosts** page. Hopline reads the file again and lists only the hosts it does not have yet: a host already saved under the same name, or at the same address and port, is left out. Tick the ones you want and click **Add**. Nothing is added until you do, and your file is never changed. Afterwards the button shows how many new hosts are still left to add.
+
+### Share hosts with your team
+
+To give a teammate a host, open its **⋯** menu on the **Hosts** page and click **Export collection**. Hopline saves a `.hopline` file in your Downloads folder with the host and every jump server its route goes through. The file never holds a password or a private key. For a key login it holds only the key's path, such as `~/.ssh/id_ed25519`. An export never overwrites an earlier file; the next one is named `-2`, `-3` and so on.
+
+To import one, click **Add host**, then **Import hosts…**. Drop the file on the box or click **Choose file…**. Hopline imports only collections made by Hopline. Before anything is saved it shows what happens to each host:
+
+- **New**: saved under its own name.
+- **Already saved**: a saved host has the same address, port and user. It is skipped, and the imported hosts go through the saved one.
+- **Name taken**: another server already uses the name, so the host is saved as `name-2`.
+
+A host whose key file is not on your computer still imports, with a warning. After the import, Hopline asks for the password of each new password host and keeps it in the system keyring. Click **Skip, ask when I connect** to type it later instead.
 
 ### Go through jump servers
 
@@ -209,7 +222,7 @@ Your settings in `~/.config/hopline` stay until you delete them.
 | 0.2.1 | Several terminals on one host, an in-app guide, an animated "reach your first database" checklist, a launch screen, and a new app icon |
 | 0.3.0 | `hopline.host connect`, `hopline.tunnel start` and the other terminal commands, and an icon on every host and tunnel |
 | 0.4.0 | Copy files without scp: a Files panel beside the terminal, a two-sided Files page with server-to-server copies, sending to several servers at once, and recent folders |
-| 0.4.2 | Search on the Streams page and in the Files views, keep logs forever, a gap on Enter and a Refresh button in the log window, terminal tabs that stay on one line, theme short names, and no browser menu on right-click |
+| 0.4.2 | Host collections: export a host and its jump servers without passwords, and import them with checks for saved servers and taken names. Search on the Streams page and in the Files views, keep logs forever, a gap on Enter and a Refresh button in the log window, terminal tabs that stay on one line, theme short names, and no browser menu on right-click |
 | 0.4.1 | A terminal on your own computer, terminal themes, delete files from the Files views, **Find new hosts** for hosts added to `~/.ssh/config` later, log streams that copy a server's log to this computer, and servers imported without a key file ask for the password when ssh-agent cannot log in |
 | Next | Remote and SOCKS tunnels, and a tray icon that keeps tunnels running with the window closed |
 | Later | Automatic updates, signed packages and host groups |
