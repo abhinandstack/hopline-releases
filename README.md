@@ -81,7 +81,7 @@ Hopline copies files over the same connection a terminal uses, through the same 
 - **To several servers at once:** on the **Files** page, click **Send to several servers…**, then pick the servers and the files. Each server gets the same files in the same folder, two at a time, with its own progress bar and **Retry** if it fails.
 - **Delete:** right-click a file or folder and choose **Delete…**, or tick rows and press the **Delete** key. Right-clicking a ticked row deletes every ticked row; right-clicking any other row deletes just that one. Hopline lists what will go and where, and deletes nothing until you click **Delete**. A folder goes with everything in it. Deleting a link removes only the link. While a delete runs you can click **Hide**; it carries on.
 
-Click a folder path to see the folders you recently copied files from or to, on your computer and on that server. Only finished copies add to that list, so browsing doesn't fill it.
+To find a file in a long folder, type part of its name in **Find in this folder** under the path; Escape shows every file again. Click a folder path to see the folders you recently copied files from or to, on your computer and on that server. Only finished copies add to that list, so browsing doesn't fill it.
 
 When a file is already there, Hopline asks whether to replace it or skip it. A copy keeps its temporary name until it is complete, so an interrupted copy never leaves half a file in place of a good one. Copies keep going when you switch pages, and stop when you close Hopline.
 
@@ -92,11 +92,13 @@ A stream copies each new line of a log file on a server, such as an application'
 1. On the **Streams** page, click **Add stream**.
 2. Pick the server and give the log file's path, such as `/var/log/myapp/app.log`, or click **Browse…**. Only text log files can be streamed.
 3. The copy goes to `~/hopline-logs/<server>/` with the log's own name, unless you choose another folder or name.
-4. Choose how long to keep the logs: 3 days unless you change it, or until a date. Click **Start streaming**.
+4. Choose how long to keep the logs: 3 days unless you change it, a number of days, **Forever** to never delete them, or until a date. Click **Start streaming**.
 
-Click a stream to open its lines in a window over the page, where they arrive as the server writes them, with each level coloured. Search them as you would in Grafana: type words or a regular expression, pick the levels to show (Error, Warn, Info, Debug), and choose today's copy or every day the stream keeps. **Maximize** gives the lines the whole window, and **Theme** gives each stream its own colours. **Follow in a terminal** opens a terminal on this computer, named after the stream, that shows the copy as it grows (`tail -F`). Press Ctrl+C to stop following and keep the terminal as a shell in the copy's folder, to run `grep` or any other command on it. Its **Back to the lines** button takes you back to the window. **Open file** opens the copy in your usual app.
+With many streams, type in the search bar on the **Streams** page to find one by its name, server or log file.
 
-Today's lines go to the file you named. When a day is over, its file takes the date in its name, such as `app.2026-12-23.log`, and the days past keeping are deleted. A stream copies while Hopline is open. When Hopline opens again, or the network comes back, it copies what the server wrote meanwhile. When the server rotates the log, the stream follows the new file. The copies are readable only by you, and nothing is installed or changed on the server.
+Click a stream to open its lines in a window over the page, where they arrive as the server writes them, with each level coloured. Search them as you would in Grafana: type words or a regular expression, pick the levels to show (Error, Warn, Info, Debug), and choose today's copy or every day the stream keeps. Press **Enter** to leave a gap after the last line, as you would in `tail -f`, so the lines that arrive next stand apart. **Refresh** reads the copy again. **Maximize** gives the lines the whole window, and **Theme** gives each stream its own colours. **Follow in a terminal** opens a terminal on this computer, named after the stream, that shows the copy as it grows (`tail -F`). Press Ctrl+C to stop following and keep the terminal as a shell in the copy's folder, to run `grep` or any other command on it. Its **Back to the lines** button takes you back to the window. **Open file** opens the copy in your usual app.
+
+Today's lines go to the file you named. When a day is over, its file takes the date in its name, such as `app.2026-12-23.log`, and the days past keeping are deleted, unless the stream keeps them forever. A stream copies while Hopline is open. When Hopline opens again, or the network comes back, it copies what the server wrote meanwhile. When the server rotates the log, the stream follows the new file. The copies are readable only by you, and nothing is installed or changed on the server.
 
 ### Terminal zoom and full-window view
 
@@ -119,7 +121,35 @@ Pick **This computer** in the **New terminal** menu, or click **Open on this com
 
 ### Terminal theme
 
-Every terminal opens in Hopline's own colours, the ones it has always had. To give one terminal a different look, click **Theme** above it and pick from the list, or search it. Only that terminal changes, so a production server can look different from your laptop. Catppuccin, Dracula, Nord, Solarized, Tokyo Night and others are there, light ones too. A theme lasts as long as its tab; a new terminal opens in Hopline's colours again.
+Every terminal opens in Hopline's own colours, the ones it has always had. To give one terminal a different look, click **Theme** above it and pick from the list, or search it. Only that terminal changes, so a production server can look different from your laptop. A theme lasts as long as its tab; a new terminal opens in Hopline's colours again.
+
+In the theme search, type part of a name or its short name: `tn` finds Tokyo Night. There are 23 themes:
+
+| Theme | Short name | Background |
+| --- | --- | --- |
+| Hopline (default) | `HL` | Dark |
+| Hopline Dusk | `HLD` | Dark |
+| Ayu Mirage | `AM` | Dark |
+| Catppuccin Mocha | `CM` | Dark |
+| Dracula | `DR` | Dark |
+| Everforest Dark | `EF` | Dark |
+| GitHub Dark | `GHD` | Dark |
+| Gruvbox Dark | `GBD` | Dark |
+| Kanagawa Wave | `KW` | Dark |
+| Monokai Pro | `MP` | Dark |
+| Night Owl | `NO` | Dark |
+| Nord | `ND` | Dark |
+| One Half Dark | `OHD` | Dark |
+| Rose Pine | `RP` | Dark |
+| Solarized Dark | `SD` | Dark |
+| Tokyo Night | `TN` | Dark |
+| Tomorrow Night | `TMN` | Dark |
+| Catppuccin Latte | `CL` | Light |
+| GitHub Light | `GHL` | Light |
+| Gruvbox Light | `GBL` | Light |
+| One Half Light | `OHL` | Light |
+| Rose Pine Dawn | `RPD` | Light |
+| Solarized Light | `SL` | Light |
 
 ## From any terminal
 
@@ -138,7 +168,7 @@ Use the names you gave in Hopline. Case does not matter, and `oracle db` finds `
 
 A tunnel started from a terminal keeps running after you close the terminal, until `hopline.tunnel stop` or a restart. A tunnel runs in one place at a time: stop it in the app before you start it from a terminal, and the other way round.
 
-The .deb and .rpm add these commands. With the AppImage, put the command after the file name, such as `./Hopline_0.4.1_amd64.AppImage host connect server1`. `hopline help` lists every command.
+The .deb and .rpm add these commands. With the AppImage, put the command after the file name, such as `./Hopline_0.4.2_amd64.AppImage host connect server1`. `hopline help` lists every command.
 
 ## Where Hopline keeps its files
 
@@ -179,6 +209,7 @@ Your settings in `~/.config/hopline` stay until you delete them.
 | 0.2.1 | Several terminals on one host, an in-app guide, an animated "reach your first database" checklist, a launch screen, and a new app icon |
 | 0.3.0 | `hopline.host connect`, `hopline.tunnel start` and the other terminal commands, and an icon on every host and tunnel |
 | 0.4.0 | Copy files without scp: a Files panel beside the terminal, a two-sided Files page with server-to-server copies, sending to several servers at once, and recent folders |
+| 0.4.2 | Search on the Streams page and in the Files views, keep logs forever, a gap on Enter and a Refresh button in the log window, terminal tabs that stay on one line, theme short names, and no browser menu on right-click |
 | 0.4.1 | A terminal on your own computer, terminal themes, delete files from the Files views, **Find new hosts** for hosts added to `~/.ssh/config` later, log streams that copy a server's log to this computer, and servers imported without a key file ask for the password when ssh-agent cannot log in |
 | Next | Remote and SOCKS tunnels, and a tray icon that keeps tunnels running with the window closed |
 | Later | Automatic updates, signed packages and host groups |
