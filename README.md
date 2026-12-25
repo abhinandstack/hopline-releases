@@ -31,7 +31,7 @@ After installing the .deb or .rpm, open Hopline from your app menu, or run `hopl
 
 ### Updates
 
-From 0.5.0 on, you install Hopline once. When a new version is out, Hopline shows **Hopline <version> is available** at the top of the window. Click **What's new** to read the changes and **Update and restart** to install it; **Later** hides it until the next launch. Hopline also looks once a day while it stays open.
+From 0.5.0 on, you install Hopline once. When a new version is out, Hopline shows **Hopline <version> is available** at the top of the window. Click **What's new** to read the changes and **Update and restart** to install it; **Later** hides it until the next launch. Hopline also looks once a day while it stays open. To look right away, open **Help** at the bottom of the sidebar and click **Check for updates**.
 
 Every update is signed. Hopline checks the signature before installing and refuses a file that does not match. The .deb and .rpm updates ask for your password, as any system package install does. The AppImage replaces itself and asks nothing. Your hosts, tunnels, streams and saved passwords stay.
 
@@ -234,6 +234,7 @@ Your settings in `~/.config/hopline` stay until you delete them.
 | 0.4.2 | Host collections: export a host and its jump servers without passwords, and import them with checks for saved servers and taken names. Search on the Streams page and in the Files views, keep logs forever, a gap on Enter and a Refresh button in the log window, terminal tabs that stay on one line, theme short names, and no browser menu on right-click |
 | 0.4.1 | A terminal on your own computer, terminal themes, delete files from the Files views, **Find new hosts** for hosts added to `~/.ssh/config` later, log streams that copy a server's log to this computer, and servers imported without a key file ask for the password when ssh-agent cannot log in |
 | 0.5.0 | Updates inside the app, signed and checked before they install, and Hopline no longer crashes when it quits |
+| 0.5.1 | **Check for updates** in Help, to look for a new version right away |
 | Next | Remote and SOCKS tunnels, and a tray icon that keeps tunnels running with the window closed |
 | Later | Host groups, and Windows and Mac versions |
 
