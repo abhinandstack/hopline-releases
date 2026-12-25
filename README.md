@@ -31,11 +31,9 @@ After installing the .deb or .rpm, open Hopline from your app menu, or run `hopl
 
 ### Updates
 
-From 0.5.0 on, you install Hopline once. When a new version is out, Hopline shows a card with **Hopline <version>** at the bottom of the sidebar. Click **What's new** to read the changes and **Restart to update** to install it; the download shows inside the card. **Later** shrinks the card to a small version tag beside the Hopline version until the next launch: click the tag to bring it back. (0.5.0 and 0.5.1 show a bar at the top of the window instead, with **Update and restart**.) Hopline also looks once a day while it stays open. To look right away, open **Help** at the bottom of the sidebar and click **Check for updates**.
+You install Hopline once. When a new version is out, Hopline shows a card with **Hopline <version>** at the bottom of the sidebar. Click **What's new** to read the changes and **Restart to update** to install it; the download shows inside the card. **Later** shrinks the card to a small version tag beside the Hopline version until the next launch: click the tag to bring it back. Hopline also looks once a day while it stays open. To look right away, open **Help** at the bottom of the sidebar and click **Check for updates**.
 
 Every update is signed. Hopline checks the signature before installing and refuses a file that does not match. The .deb and .rpm updates ask for your password, as any system package install does. The AppImage replaces itself and asks nothing. Your hosts, tunnels, streams and saved passwords stay.
-
-Versions before 0.5.0 cannot update themselves: install 0.5.0 by hand once, the same way as above.
 
 ### Check your download
 
@@ -222,23 +220,15 @@ To start over as a first-time user, close Hopline and delete `~/.config/hopline`
 
 Your settings in `~/.config/hopline` stay until you delete them.
 
-## Coming next
+## Versions
 
 | Release | Adds |
 | --- | --- |
-| 0.1 | SSH hosts, connect, host key checks and terminal tabs |
-| 0.2 | Jump hosts, tunnels to databases and other services, terminal zoom and full-window view, a new look |
-| 0.2.1 | Several terminals on one host, an in-app guide, an animated "reach your first database" checklist, a launch screen, and a new app icon |
-| 0.3.0 | `hopline.host connect`, `hopline.tunnel start` and the other terminal commands, and an icon on every host and tunnel |
-| 0.4.0 | Copy files without scp: a Files panel beside the terminal, a two-sided Files page with server-to-server copies, sending to several servers at once, and recent folders |
-| 0.4.1 | A terminal on your own computer, terminal themes, delete files from the Files views, **Find new hosts** for hosts added to `~/.ssh/config` later, log streams that copy a server's log to this computer, and servers imported without a key file ask for the password when ssh-agent cannot log in |
-| 0.4.2 | Host collections: export a host and its jump servers without passwords, and import them with checks for saved servers and taken names. Search on the Streams page and in the Files views, keep logs forever, a gap on Enter and a Refresh button in the log window, terminal tabs that stay on one line, theme short names, and no browser menu on right-click |
-| 0.5.0 | Updates inside the app, signed and checked before they install, and Hopline no longer crashes when it quits |
-| 0.5.1 | **Check for updates** in Help, to look for a new version right away |
-| 0.5.2 | The update offer is a card at the bottom of the sidebar, with the notes as a list and the download inside it |
-| 0.5.3 | Safer downloads, fixes for copying files and for dialogs, and lower memory use over long sessions |
+| 1.0.0 | The first stable release: hosts from `~/.ssh/config`, jump servers, tunnels, terminal tabs with themes and a local shell, file copies, log streams, host collections, terminal commands and signed in-app updates |
 | Next | Remote and SOCKS tunnels, and a tray icon that keeps tunnels running with the window closed |
 | Later | Host groups |
+
+From 1.0, 1.0.1, 1.0.2 and so on bring fixes, and 1.1, 1.2 and so on bring new features.
 
 ## Report a problem
 
