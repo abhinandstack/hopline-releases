@@ -3,7 +3,7 @@
 Hopline is a desktop SSH client for Linux. Save your servers, click connect, and get a terminal tab.
 
 - Imports your hosts from `~/.ssh/config` on first launch, including `ProxyJump` chains, and finds the ones you add there later with **Find new hosts**.
-- Updates itself: when a new version is out, Hopline offers it in a bar at the top, and **Update and restart** installs it. Every update is signed and checked before it installs.
+- Updates itself: when a new version is out, Hopline offers it in a card at the bottom of the sidebar, and **Restart to update** installs it. Every update is signed and checked before it installs.
 - Shares hosts with your team as a collection file: **Export collection** saves a host and its jump servers, without passwords, and **Import hosts** adds them on another computer.
 - Logs in with an SSH key, a password or ssh-agent. Remembered passwords go to the system keyring, never to a plain file.
 - Reaches servers through one or more jump servers, with a host key check and login at every step.
@@ -31,7 +31,7 @@ After installing the .deb or .rpm, open Hopline from your app menu, or run `hopl
 
 ### Updates
 
-From 0.5.0 on, you install Hopline once. When a new version is out, Hopline shows **Hopline <version> is available** at the top of the window. Click **What's new** to read the changes and **Update and restart** to install it; **Later** hides it until the next launch. Hopline also looks once a day while it stays open. To look right away, open **Help** at the bottom of the sidebar and click **Check for updates**.
+From 0.5.0 on, you install Hopline once. When a new version is out, Hopline shows a card with **Hopline <version>** at the bottom of the sidebar. Click **What's new** to read the changes and **Restart to update** to install it; the download shows inside the card. **Later** shrinks the card to a small version tag beside the Hopline version until the next launch: click the tag to bring it back. (0.5.0 and 0.5.1 show a bar at the top of the window instead, with **Update and restart**.) Hopline also looks once a day while it stays open. To look right away, open **Help** at the bottom of the sidebar and click **Check for updates**.
 
 Every update is signed. Hopline checks the signature before installing and refuses a file that does not match. The .deb and .rpm updates ask for your password, as any system package install does. The AppImage replaces itself and asks nothing. Your hosts, tunnels, streams and saved passwords stay.
 
@@ -190,7 +190,7 @@ Use the names you gave in Hopline. Case does not matter, and `oracle db` finds `
 
 A tunnel started from a terminal keeps running after you close the terminal, until `hopline.tunnel stop` or a restart. A tunnel runs in one place at a time: stop it in the app before you start it from a terminal, and the other way round.
 
-The .deb and .rpm add these commands. With the AppImage, put the command after the file name, such as `./Hopline_0.4.2_amd64.AppImage host connect server1`. `hopline help` lists every command.
+The .deb and .rpm add these commands. With the AppImage, put the command after the file name, such as `./Hopline_<version>_amd64.AppImage host connect server1`. `hopline help` lists every command.
 
 ## Where Hopline keeps its files
 
@@ -231,12 +231,14 @@ Your settings in `~/.config/hopline` stay until you delete them.
 | 0.2.1 | Several terminals on one host, an in-app guide, an animated "reach your first database" checklist, a launch screen, and a new app icon |
 | 0.3.0 | `hopline.host connect`, `hopline.tunnel start` and the other terminal commands, and an icon on every host and tunnel |
 | 0.4.0 | Copy files without scp: a Files panel beside the terminal, a two-sided Files page with server-to-server copies, sending to several servers at once, and recent folders |
-| 0.4.2 | Host collections: export a host and its jump servers without passwords, and import them with checks for saved servers and taken names. Search on the Streams page and in the Files views, keep logs forever, a gap on Enter and a Refresh button in the log window, terminal tabs that stay on one line, theme short names, and no browser menu on right-click |
 | 0.4.1 | A terminal on your own computer, terminal themes, delete files from the Files views, **Find new hosts** for hosts added to `~/.ssh/config` later, log streams that copy a server's log to this computer, and servers imported without a key file ask for the password when ssh-agent cannot log in |
+| 0.4.2 | Host collections: export a host and its jump servers without passwords, and import them with checks for saved servers and taken names. Search on the Streams page and in the Files views, keep logs forever, a gap on Enter and a Refresh button in the log window, terminal tabs that stay on one line, theme short names, and no browser menu on right-click |
 | 0.5.0 | Updates inside the app, signed and checked before they install, and Hopline no longer crashes when it quits |
 | 0.5.1 | **Check for updates** in Help, to look for a new version right away |
+| 0.5.2 | The update offer is a card at the bottom of the sidebar, with the notes as a list and the download inside it |
+| 0.5.3 | Safer downloads, fixes for copying files and for dialogs, and lower memory use over long sessions |
 | Next | Remote and SOCKS tunnels, and a tray icon that keeps tunnels running with the window closed |
-| Later | Host groups, and Windows and Mac versions |
+| Later | Host groups |
 
 ## Report a problem
 
