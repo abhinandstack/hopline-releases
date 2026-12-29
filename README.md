@@ -225,7 +225,7 @@ Your settings in `~/.config/hopline` stay until you delete them.
 | Release | Adds |
 | --- | --- |
 | 1.0.0 | The first stable release: hosts from `~/.ssh/config`, jump servers, tunnels, terminal tabs with themes and a local shell, file copies, log streams, host collections, terminal commands and signed in-app updates |
-| 1.0.1 | Faster file copies, Open folder opens the file manager, menus near the window edge stay reachable, and Add stream keeps what you typed |
+| 1.0.1 | Faster file copies, Open folder opens the file manager, menus near the window edge stay reachable, Add stream keeps what you typed, lists scroll under a fixed search bar, one Hopline at a time, and security fixes for uploads and imports |
 | Next | Remote and SOCKS tunnels, and a tray icon that keeps tunnels running with the window closed |
 | Later | Host groups |
 
