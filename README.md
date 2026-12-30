@@ -54,7 +54,7 @@ New to Hopline? Open **Guide** at the bottom of the sidebar. It walks you from y
 3. Click **Save & connect**.
 4. The first time you connect to a server, Hopline shows its host key fingerprint. Compare it with the one your server admin gave you, then click **Trust & connect**.
 
-A terminal tab opens on the **Terminals** page. Drag a tab along the bar to reorder it. End the session with **Disconnect** in the host's menu, or by typing `exit` in the terminal. **Disconnect** ends everything on that host at once: its terminals, its connection on the Files page, and the streams and tunnels that read through it.
+A terminal tab opens on the **Terminals** page. Drag a tab along the bar to reorder it. Drag it out of the bar and let go to give it a window of its own, on any screen, and drag it onto any Hopline window's tab bar to move it there; the connection and its history come along. A tab's right-click menu has **Move to new window**, **Move to window** and **Move back to Hopline** too. Closing a terminal window closes its terminals, and closing Hopline closes every window. End the session with **Disconnect** in the host's menu, or by typing `exit` in the terminal. **Disconnect** ends everything on that host at once: its terminals, its connection on the Files page, and the streams and tunnels that read through it.
 
 If Hopline later shows a red "host key changed" card, stop and check with whoever runs the server. A changed key can mean the server was rebuilt, or that someone is intercepting the connection. Only choose **Forget saved key** once you know the server was rebuilt.
 
@@ -133,7 +133,7 @@ Today's lines go to the file you named. When a day is over, its file takes the d
 | New host | Ctrl+Shift+T |
 | Close the current tab | Ctrl+Shift+W |
 
-Copy and paste take Shift, so plain Ctrl+C still interrupts the running program. Hopline remembers your zoom level. Escape always goes to the terminal, so programs like vim keep working in the full-window view.
+Copy and paste take Shift, so plain Ctrl+C still interrupts the running program. Hopline remembers your zoom level. Escape always goes to the terminal, so programs like vim keep working in the full-window view. When a program such as vim uses the mouse, hold Shift while you drag to select, then copy. Copies made with the program's own keys, such as `y` in vim, reach your clipboard too, and a note shows each one.
 
 ### A terminal on your own computer
 
@@ -226,6 +226,7 @@ Your settings in `~/.config/hopline` stay until you delete them.
 | --- | --- |
 | 1.0.0 | The first stable release: hosts from `~/.ssh/config`, jump servers, tunnels, terminal tabs with themes and a local shell, file copies, log streams, host collections, terminal commands and signed in-app updates |
 | 1.0.1 | Faster file copies, Open folder opens the file manager, menus near the window edge stay reachable, Add stream keeps what you typed, lists scroll under a fixed search bar, one Hopline at a time, and security fixes for uploads and imports |
+| 1.1.0 | Terminal tabs move between windows like browser tabs: drag one out to give it a window, drag it back or onto another window, and copying in vim, neovim and tmux reaches the clipboard |
 | Next | Remote and SOCKS tunnels, and a tray icon that keeps tunnels running with the window closed |
 | Later | Host groups |
 
